@@ -1,0 +1,364 @@
+/**
+ * Mongo Express Bulk Collection Downloader
+ * Content Script Styles
+ */
+
+/* Toolbar Button in Mongo Express */
+.med-btn-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 15px;
+  vertical-align: middle;
+}
+
+.med-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #13aa52 0%, #0d7938 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #0d7938 !important;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 4px rgba(19, 170, 82, 0.25) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.med-btn-primary:hover {
+  background: linear-gradient(135deg, #16be5c 0%, #108e43 100%) !important;
+  box-shadow: 0 4px 8px rgba(19, 170, 82, 0.35) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.med-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.med-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f8f9fa !important;
+  color: #333333 !important;
+  border: 1px solid #cccccc !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+}
+
+.med-btn-secondary:hover {
+  background: #e9ecef !important;
+  border-color: #bbbbbb !important;
+}
+
+/* Floating Action Pill */
+.med-floating-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #13aa52;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  z-index: 99999;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid #ffffff;
+}
+
+.med-floating-pill:hover {
+  background: #0f8f43;
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.med-badge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Modal Overlay & Dialog */
+.med-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000000;
+  animation: medFadeIn 0.2s ease-out;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+@keyframes medFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.med-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 520px;
+  max-width: 90vw;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: medSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes medSlideUp {
+  from { transform: translateY(20px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.med-modal-header {
+  background: #f8fafc;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.med-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.med-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.med-close-btn:hover {
+  color: #0f172a;
+}
+
+.med-modal-body {
+  padding: 20px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.med-setting-row {
+  margin-bottom: 16px;
+}
+
+.med-setting-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.med-radio-group {
+  display: flex;
+  gap: 12px;
+}
+
+.med-radio-card {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.med-radio-card:hover {
+  border-color: #13aa52;
+  background: #f0fdf4;
+}
+
+.med-radio-card.active {
+  border-color: #13aa52;
+  background: #f0fdf4;
+  box-shadow: 0 0 0 1px #13aa52;
+}
+
+.med-radio-card input {
+  display: none;
+}
+
+.med-radio-card .title {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.med-radio-card .desc {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+/* Progress bar */
+.med-progress-container {
+  margin: 16px 0;
+  display: none;
+}
+
+.med-progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.med-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.med-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #13aa52, #10b981);
+  transition: width 0.15s ease;
+}
+
+.med-status-log {
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 10px;
+  display: none;
+}
+
+.med-status-log .current {
+  color: #38bdf8;
+}
+
+.med-status-log .success {
+  color: #4ade80;
+}
+
+.med-status-log .error {
+  color: #f87171;
+}
+
+/* Modal Footer */
+.med-modal-footer {
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.med-auth-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.med-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.med-btn-cancel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.med-btn-cancel:hover {
+  background: #f1f5f9;
+}
+
+.med-btn-start {
+  background: #13aa52;
+  border: none;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.med-btn-start:hover {
+  background: #0f8f43;
+}
+
+.med-btn-start:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Security Notice */
+.med-security-banner {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

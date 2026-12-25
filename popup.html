@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mongo Express Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <div class="logo-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#13aa52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+        </svg>
+        <span class="app-title">Mongo Express Exporter</span>
+      </div>
+      <span class="version-tag">v1.0</span>
+    </div>
+
+    <!-- Active State: Mongo Express Detected -->
+    <div id="state-detected" class="state-view" style="display: none;">
+      <div class="status-card">
+        <div class="status-indicator online"></div>
+        <div class="status-text">
+          <div class="db-title">Database: <strong id="detected-db">test</strong></div>
+          <div class="col-count"><span id="detected-count">0</span> collections detected</div>
+        </div>
+      </div>
+
+      <div class="feature-points">
+        <div class="point-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#13aa52" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>One-click bulk export for all collections</span>
+        </div>
+        <div class="point-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#13aa52" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Single ZIP package or individual JSONs</span>
+        </div>
+        <div class="point-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#13aa52" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>100% Read-only & requires user credentials</span>
+        </div>
+      </div>
+
+      <button id="btn-open-exporter" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Open Bulk Export Dialog</span>
+      </button>
+    </div>
+
+    <!-- Inactive State: Not on Mongo Express -->
+    <div id="state-not-detected" class="state-view">
+      <div class="status-card warning">
+        <div class="status-indicator offline"></div>
+        <div class="status-text">
+          <div class="db-title">Not on Mongo Express</div>
+          <div class="col-count">Please navigate to your Mongo Express database page</div>
+        </div>
+      </div>
+
+      <p class="help-desc">
+        Open any Mongo Express database view (e.g. <code>http://localhost:8082/db/test/</code>). The extension will automatically detect all collections and add the <strong>"Download All"</strong> button to the page.
+      </p>
+    </div>
+
+    <div class="popup-footer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>Safe Read-Only Utility &bull; Antigravity</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
